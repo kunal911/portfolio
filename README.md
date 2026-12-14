@@ -1,26 +1,47 @@
-
 #### +1(385)-456-7863 | kunal.manjare83@gmail.com | [GitHub](https://github.com/kunal911) | [LinkedIn](https://linkedin.com/in/kunal-manjare)
 
-#### Technical Skills: Python, SQL, AWS, Javascript, R, MATLAB, C++
+#### Technical Skills: SQL (SQL Server, Oracle), Python, R, Power BI, Tableau, Excel, Alteryx, AWS, Git, Jira, JavaScript, C++, MATLAB
+
+#### Methods: Data validation and reconciliation, ETL automation, KPI and metric definition, dashboard development, program evaluation, exploratory data analysis, Agile/Scrum
 
 
 ## Education
 
-- __MS in Computer Science__, University of Utah, Utah, USA (GPA: 3.3/4) | *2022 - 2024*
+- __MS in Computer Science__, University of Utah, Utah, USA | *2022 - 2024*
 
-- __B.E in Electronics & Telecommunications__, University of Pune, Pune, India (GPA: 3.1/4) | *2018 - 2021*
+- __B.E in Electronics & Telecommunications__, University of Pune, Pune, India | *2018 - 2021*
 
  
 ## Work Experience
 
-### University of Utah-Department of Psychology
-__Statistical Data Analyst__ | Utah, USA | Jan 2024 - Present
-- Collaborated on school-based mental health screening initiatives, contributing to the project’s success.
-- Proficiently cleaned, coded, and executed statistical analyses using Python and R.
-- Played a key role in graphing and interpreting ongoing aggregate mental health trends.
+### Project Reality
+__Data Analyst and Grant Evaluator__ | Murray, Utah, USA | Oct 2025 - Present
+- Create monthly Productivity Reports by extracting and aggregating data from multiple clinical systems (UWITS, Netsmart, AdvancedMD) using SQL and Excel; perform exploratory data analysis in Python to identify trends and build Power BI dashboards that communicate key insights to leadership and cross-functional teams.
+- Serve as Grant Evaluator for federal CCBHC and SOR grants: manage SAMHSA SPARS tracking, report National Outcome Measures (NOMs) quarterly, and analyze patient outcomes in SQL and Python to develop evaluation frameworks that assess treatment effectiveness.
+- Prepare annual reports, continuation applications, and grant documentation for funders and leadership.
 
-### University of Utah-School of Computing
-__Research Assistant (Prof. MuZhang)__ | Utah, USA | Jan 2023 - Aug 2023
+### KGS Technology Group
+__Data Analyst__ | Remote, USA | Jul 2025 - Oct 2025
+- Queried large datasets with SQL and built interactive Power BI and Tableau dashboards, partnering with marketing, engineering, and product stakeholders to gather analytical requirements and support reporting across departments.
+- Performed data cleansing, validation, and exploratory analysis to support data-governance efforts, using Python to identify anomalies, uncover trends, and automate repetitive data tasks.
+
+### Revere Health
+__Data Analyst__ | Utah, USA | May 2025 - Jun 2025
+- Analyzed clinical claims data and patient-provider trends across departments and locations for healthcare insurance clients such as Optum, Humana, and Select Health; used SQL and Power BI to develop executive dashboards tracking KPIs including total paid amounts, contract volume, and patient visit frequency.
+- Automated ETL processes for recurring reports and optimized Alteryx pipelines for patient event tracking and contract assignments, enabling quicker decision-making across cross-functional teams.
+
+### NovumHealth
+__Data Analyst__ | Utah, USA | Dec 2024 - Mar 2025
+- Led financial data analysis by aggregating large datasets on funding and liquidity metrics; used advanced SQL and Power BI to build interactive dashboards and scenario models supporting liability management and strategic resource allocation.
+- Ensured data integrity across liquidity and capital reporting, automated reporting workflows for internal stakeholders and regulatory bodies, and mentored junior team members on financial analytics and data visualization.
+
+### University of Utah - Department of Psychology
+__Statistical Data Analyst__ | Utah, USA | Jan 2024 - Nov 2024
+- Collaborated on school-based mental health screening initiatives.
+- Cleaned, coded, and analyzed screening data using Python and R, and graphed mental health trends for individual students and across schools.
+
+### University of Utah - School of Computing
+__Research Assistant (Prof. Mu Zhang)__ | Utah, USA | Jan 2023 - Aug 2023
 - Uncovered security vulnerabilities in software systems using diverse fuzzing techniques.
 - Leveraged Slurm on a high-performance computing cluster for efficient fuzzing job management.
 
@@ -32,7 +53,7 @@ __Software Developer__ | Remote, India | Apr 2021 - Mar 2022
 ### AI Adventures
 __Data Science Intern__ | Pune, India | Feb 2019 - Jul 2019
 - Led the implementation of a bakery sales demand forecasting model leveraging Random Forest.
-- Applied advanced ensemble techniques, including feature bagging, to optimize predictive capabilities in model optimization and deployment.
+- Applied ensemble techniques, including feature bagging, to improve the model's predictive performance.
 
 ## Projects
 
