@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunal Manjare | Data Analyst</title>
+<meta name="description" content="Data analyst who builds the reporting tools a behavioral health clinic runs on: SQL, Python, JavaScript, Power BI and Tableau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF3F1;
+    --sheet:#FBFCFB;
+    --ink:#14262B;
+    --muted:#566C71;
+    --rule:#C5D3D0;
+    --code:#2A7F79;   /* procedure-code minutes */
+    --actual:#D9922E; /* actual encounter minutes */
+    --measure: 68ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;font-variant-numeric:tabular-nums}
+  a{color:var(--code);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--actual);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+  .top .name{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .top nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.95rem}
+  .top nav a{color:var(--muted);text-decoration:none}
+  .top nav a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 72px;border-bottom:1px solid var(--rule)}
+  .hero h1{font-size:clamp(2.3rem,4.8vw,3.75rem);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:0 0 22px;max-width:15ch}
+  .hero p.lede{font-size:1.2rem;font-weight:300;max-width:46ch;margin:0 0 28px;color:var(--ink)}
+  .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:.98rem}
+  .btn.primary{background:var(--ink);color:var(--sheet)}
+  .btn.primary:hover{background:var(--code);color:#fff}
+  .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn.ghost:hover{background:var(--sheet)}
+
+  /* the one memorable thing: code minutes vs the clock */
+  .clock{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:26px 26px 22px}
+  .clock h2{font-size:1rem;font-weight:600;margin:0 0 4px}
+  .clock .sub{font-size:.9rem;color:var(--muted);margin:0 0 22px}
+  .bar{margin:0 0 16px}
+  .bar .lab{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
+  .bar .lab b{font-weight:800}
+  .track{height:26px;background:#E3EBE9;border-radius:4px;overflow:hidden}
+  .fill{height:100%;border-radius:4px;transform-origin:left center}
+  .fill.code{background:var(--code);width:75.7%}
+  .fill.actual{background:var(--actual);width:100%}
+  .clock .gap{display:flex;align-items:baseline;gap:12px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--rule)}
+  .clock .gap strong{font-size:2rem;font-weight:800;color:var(--actual);letter-spacing:-.02em}
+  .clock .gap span{font-size:.92rem;color:var(--muted);max-width:30ch}
+  @media (prefers-reduced-motion: no-preference){
+    .fill{animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+    .fill.actual{animation-delay:.35s}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+
+  /* sections */
+  section{padding:72px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  .sec-head{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-bottom:36px}
+  .sec-head h2{font-size:1.75rem;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:0}
+  .sec-head p{margin:0;color:var(--muted);max-width:var(--measure)}
+
+  /* tools in daily use */
+  .tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .tool{display:grid;grid-template-columns:260px 1fr 220px;gap:40px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .tool h3{font-size:1.15rem;line-height:1.3;margin:0;font-weight:800}
+  .tool .who{display:block;font-size:.9rem;color:var(--muted);font-weight:400;margin-top:4px}
+  .tool p{margin:0;max-width:var(--measure)}
+  .tool .how{font-size:.92rem;color:var(--muted)}
+  .tool .how ul{list-style:none;margin:0;padding:0}
+  .tool .how li{padding:2px 0}
+  .note{font-size:.92rem;color:var(--muted);margin-top:18px}
+
+  /* timeline */
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .role{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:0 0 30px}
+  .role .when{color:var(--muted);font-size:.95rem;padding-top:3px}
+  .role h3{margin:0;font-size:1.15rem;font-weight:800}
+  .role h3 span{font-weight:400}
+  .role .where{color:var(--muted);font-size:.95rem;margin:2px 0 10px}
+  .role ul{margin:0;padding-left:1.1em;max-width:var(--measure)}
+  .role li{margin:0 0 6px}
+  .role.earlier ul{display:none}
+  details.more summary{cursor:pointer;font-weight:600;color:var(--code);margin-left:300px}
+  details.more[open] summary{margin-bottom:24px}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+  .project{padding:22px 0;border-top:1px solid var(--rule)}
+  .project h3{margin:0 0 6px;font-size:1.08rem;font-weight:800}
+  .project p{margin:0 0 8px;max-width:58ch}
+  .project .meta{font-size:.9rem;color:var(--muted)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+  .skills h3{font-size:1rem;margin:0 0 6px;font-weight:800}
+  .skills p{margin:0;color:var(--ink)}
+
+  /* education + footer */
+  .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+  .edu h3{margin:0;font-size:1.08rem;font-weight:800}
+  .edu p{margin:2px 0 0;color:var(--muted)}
+  footer{background:var(--ink);color:var(--sheet);padding:64px 0}
+  footer h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+  footer p{color:#B9CCCB;max-width:56ch;margin:0 0 26px}
+  footer .btn.primary{background:var(--actual);color:var(--ink)}
+  footer .btn.primary:hover{background:#fff}
+  footer .btn.ghost{border-color:#B9CCCB;color:var(--sheet)}
+  footer .btn.ghost:hover{background:transparent;border-color:#fff}
+  footer small{display:block;margin-top:40px;color:#8FA6A6}
+
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:32px}
+    .sec-head,.role,.tool{grid-template-columns:1fr;gap:10px}
+    details.more summary{margin-left:0}
+    .projects,.skills,.edu{grid-template-columns:1fr}
+    .tool .how ul{display:flex;flex-wrap:wrap;gap:4px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Kunal Manjare</a>
+    <nav aria-label="Sections">
+      <a href="#tools">Tools in use</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>I build the reporting tools a clinic runs on.</h1>
+      <p class="lede">I'm a data analyst with an M.S. in Computer Science. At Project Reality, a behavioral health clinic in Utah, I turn data from three separate record systems into dashboards that leadership and clinical staff rely on, and I evaluate two federal treatment grants.</p>
+      <div class="actions">
+        <a class="btn primary" href="KunalManjareCV.pdf">Download my resume</a>
+        <a class="btn ghost" href="mailto:kunal.manjare83@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <figure class="clock" aria-labelledby="clock-title">
+      <h2 id="clock-title">What the billing codes say vs. what the clock says</h2>
+      <p class="sub">From the provider productivity dashboard I built: one month, 17 providers, 1,393 encounters.</p>
+      <div class="bar">
+        <div class="lab"><span>Procedure-code minutes</span><b>27,800</b></div>
+        <div class="track"><div class="fill code"></div></div>
+      </div>
+      <div class="bar">
+        <div class="lab"><span>Actual start-to-end minutes</span><b>36,734</b></div>
+        <div class="track"><div class="fill actual"></div></div>
+      </div>
+      <div class="gap">
+        <strong>+32.1%</strong>
+        <span>more time than the codes account for. The dashboard shows where encounters run longer than they bill.</span>
+      </div>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="tools">
+    <div class="sec-head">
+      <h2>Tools in use at Project Reality</h2>
+      <p>I designed, built and deployed each of these myself. They replaced manual Excel reporting, and they handle sensitive health data with sign-in restrictions or in-browser processing.</p>
+    </div>
+    <ul class="tools">
+      <li class="tool">
+        <h3>Provider productivity dashboard<span class="who">For leadership</span></h3>
+        <p>Compares the minutes each procedure code bills with the actual start and end time of every encounter, across 7,218 encounters and 17 providers. Staff can filter by month, service category, billing status, provider and procedure code, then export to CSV. During the move from UWITS to AdvancedMD, it kept each system's measures separate because the two record systems define encounters differently.</p>
+        <div class="how"><ul><li>SQL and Excel extracts</li><li>JavaScript</li><li>Chart.js</li><li>Netlify</li></ul></div>
+      </li>
+      <li class="tool">
+        <h3>Patient check-in dashboard<span class="who">For the intake team</span></h3>
+        <p>A live patient queue, patient search and check-in analytics, including status breakdowns and the busiest days of the week. It supports the intake process the clinic launched in February 2026, which has handled 399+ intake visits. Only staff with organization Google accounts can sign in.</p>
+        <div class="how"><ul><li>JavaScript</li><li>Chart.js</li><li>Google Sign-In</li><li>API integration</li></ul></div>
+      </li>
+      <li class="tool">
+        <h3>Peer Connect<span class="who">For the peer support program</span></h3>
+        <p>A 90-day outreach tracker for the peer recovery program. Access is limited to @projectreality.net accounts.</p>
+        <div class="how"><ul><li>JavaScript web app</li><li>Google Sign-In</li><li>Netlify</li></ul></div>
+      </li>
+      <li class="tool">
+        <h3>Dispensing activity dashboard<span class="who">For medication reporting</span></h3>
+        <p>Turns monthly Netsmart EHR Excel exports into dispensing trends, across several months at once. Files are processed entirely in the browser, so no patient data is uploaded to a server.</p>
+        <div class="how"><ul><li>JavaScript</li><li>In-browser Excel parsing</li><li>Netlify</li></ul></div>
+      </li>
+      <li class="tool">
+        <h3>Transaction detail dashboard<span class="who">For billing review</span></h3>
+        <p>Shows provider charge trends and charge-code breakdowns from AdvancedMD transaction data, by day, week or month, with a monthly detail table and CSV export.</p>
+        <div class="how"><ul><li>JavaScript</li><li>SheetJS</li><li>Netlify</li></ul></div>
+      </li>
+    </ul>
+    <p class="note">These are internal tools, so their links are private to the organization.</p>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <p>Healthcare, finance and technology, with the same thread: messy data from several systems, made trustworthy enough to act on.</p>
+    </div>
+    <ol class="timeline" reversed>
+      <li class="role">
+        <div class="when">Oct 2025 to present</div>
+        <div>
+          <h3>Project Reality <span>| Data Analyst and Grant Evaluator</span></h3>
+          <div class="where">Murray, Utah</div>
+          <ul>
+            <li>Built and deployed the five tools above, replacing manual Excel reporting for productivity, intake, peer outreach, dispensing and billing.</li>
+            <li>Produce monthly productivity reports from UWITS, Netsmart and AdvancedMD data using SQL, Excel and Python, and share them through dashboards for leadership.</li>
+            <li>Evaluate federal CCBHC and SOR grants: manage SAMHSA SPARS tracking, report National Outcome Measures quarterly, analyze patient outcomes in SQL and Python, and prepare annual reports and continuation applications.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">Jul 2025 to Oct 2025</div>
+        <div>
+          <h3>KGS Technology Group <span>| Data Analyst</span></h3>
+          <div class="where">Remote</div>
+          <ul>
+            <li>Queried large datasets in SQL and built Power BI and Tableau dashboards for marketing, engineering and product teams.</li>
+            <li>Cleaned and validated data in Python for a data-governance effort, catching anomalies before they reached dashboards.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">May 2025 to Jun 2025</div>
+        <div>
+          <h3>Revere Health <span>| Data Analyst</span></h3>
+          <div class="where">Utah</div>
+          <ul>
+            <li>Analyzed claims data for health plan clients including Optum, Humana and Select Health, and built executive Power BI dashboards tracking paid amounts, contract volume and visit frequency.</li>
+            <li>Automated recurring ETL and optimized Alteryx pipelines for patient event tracking and contract assignments.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">Dec 2024 to Mar 2025</div>
+        <div>
+          <h3>NovumHealth <span>| Data Analyst</span></h3>
+          <div class="where">Utah</div>
+          <ul>
+            <li>Aggregated funding and liquidity data with advanced SQL, and built Power BI dashboards and scenario models for resource allocation.</li>
+            <li>Automated reporting for internal stakeholders and regulators, and mentored junior team members on analytics and visualization.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="role">
+        <div class="when">Jan 2024 to Nov 2024</div>
+        <div>
+          <h3>University of Utah, Department of Psychology <span>| Statistical Data Analyst</span></h3>
+          <div class="where">Salt Lake City</div>
+          <ul>
+            <li>Cleaned, coded and analyzed school-based mental health screening data in Python and R, and graphed trends for individual students and across schools.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <details class="more">
+      <summary>Show earlier roles (2019 to 2023)</summary>
+      <ol class="timeline">
+        <li class="role">
+          <div class="when">Jan 2023 to Aug 2023</div>
+          <div>
+            <h3>University of Utah, School of Computing <span>| Research Assistant (Prof. Mu Zhang)</span></h3>
+            <ul><li>Found security vulnerabilities in software systems using fuzzing, and managed fuzzing jobs on a high-performance computing cluster with Slurm.</li></ul>
+          </div>
+        </li>
+        <li class="role">
+          <div class="when">Apr 2021 to Mar 2022</div>
+          <div>
+            <h3>Websoft Oceans <span>| Software Developer</span></h3>
+            <ul><li>Built e-commerce websites and web applications, and led a team of 7 developers through delivery.</li></ul>
+          </div>
+        </li>
+        <li class="role">
+          <div class="when">Feb 2019 to Jul 2019</div>
+          <div>
+            <h3>AI Adventures <span>| Data Science Intern</span></h3>
+            <ul><li>Built a bakery sales demand forecasting model using Random Forest and feature bagging.</li></ul>
+          </div>
+        </li>
+      </ol>
+    </details>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Graduate and earlier work in visualization, machine learning and computer vision.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <h3><a href="https://public.tableau.com/app/profile/kunal.manjare/viz/Covid-19Analysis_17173816776180/Dashboard1">Covid-19 data analysis</a></h3>
+        <p>Cleaned and modeled regional Covid-19 data in Python with linear regression and random forest, then built a Tableau dashboard of cases, vaccinations and mortality.</p>
+        <div class="meta">Python, scikit-learn, SQL, Tableau</div>
+      </article>
+      <article class="project">
+        <h3><a href="https://public.tableau.com/app/profile/kunal.manjare/viz/ElectricVehicleDataAnalysis_17191734201230/Dashboard1?publish=yes">Electric vehicle data analysis</a></h3>
+        <p>An interactive Tableau dashboard of battery-electric and plug-in hybrid vehicle counts, range and performance trends.</p>
+        <div class="meta">Tableau</div>
+      </article>
+      <article class="project">
+        <h3><a href="https://github.com/kunal911/CS-6635-5635-Final-Project">Interactive 3D hurricane visualization</a></h3>
+        <p>Unified meteorological data from several formats, reduced noise, and rendered hurricanes in 3D with wind speed, pressure and precipitation, using a new technique to highlight the eye and eyewall.</p>
+        <div class="meta">Python, scientific visualization</div>
+      </article>
+      <article class="project">
+        <h3><a href="https://kunal911.github.io/Data-Visualization-Final-Project-/">Indian Premier League insights</a></h3>
+        <p>A web app with team rankings, player performance and ball-by-ball views, built by combining JSON and CSV sources.</p>
+        <div class="meta">JavaScript, D3.js</div>
+      </article>
+      <article class="project">
+        <h3>Voraus AgriBot</h3>
+        <p>An autonomous tomato-picking robot: R-CNN and DarkNet-53 models classified ripe tomatoes with 90% and 94.67% accuracy, and an OpenCV system located them in 3D for a robotic arm.</p>
+        <div class="meta">Python, OpenCV, deep learning</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <h2>Skills</h2>
+      <p>The tools I use most, grouped by the job they do.</p>
+    </div>
+    <div class="skills">
+      <div><h3>Data and SQL</h3><p>SQL Server, Oracle, Excel, ETL, data validation and reconciliation</p></div>
+      <div><h3>Dashboards</h3><p>Power BI, Tableau, Chart.js, D3.js</p></div>
+      <div><h3>Web tools</h3><p>JavaScript, HTML and CSS, SheetJS, Google Sign-In, Netlify</p></div>
+      <div><h3>Analysis</h3><p>Python, R, scikit-learn, PyTorch, Alteryx</p></div>
+      <div><h3>Healthcare data</h3><p>UWITS, Netsmart, AdvancedMD, SAMHSA SPARS, National Outcome Measures, CCBHC and SOR grant reporting</p></div>
+      <div><h3>Ways of working</h3><p>Agile and Scrum, Git, Jira, AWS</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <p>Coursework included advanced algorithms, machine learning, visualization for data science, scientific visualization and natural language processing.</p>
+    </div>
+    <div class="edu">
+      <div><h3>M.S. in Computer Science</h3><p>University of Utah, 2022 to 2024</p></div>
+      <div><h3>B.E. in Electronics and Telecommunications</h3><p>University of Pune, India, 2018 to 2021</p></div>
+      <div><h3>Leadership</h3><p>Secretary, Electronics Engineering Student Association, 2017 to 2018</p></div>
+      <div><h3>Recognition</h3><p>1st place, National Level Project Competition, ISB&amp;M College of Engineering</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Looking for an analyst who builds what the team actually uses?</h2>
+    <p>I'm open to data analyst and business intelligence roles, especially in healthcare, public health and research organizations.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:kunal.manjare83@gmail.com">kunal.manjare83@gmail.com</a>
+      <a class="btn ghost" href="https://linkedin.com/in/kunal-manjare">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/kunal911">GitHub</a>
+      <a class="btn ghost" href="tel:+13854567863">+1 (385) 456 7863</a>
+    </div>
+    <small>Hosted on GitHub Pages.</small>
+  </div>
+</footer>
+</body>
+</html>

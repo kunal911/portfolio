@@ -1,6 +1,6 @@
 #### +1(385)-456-7863 | kunal.manjare83@gmail.com | [GitHub](https://github.com/kunal911) | [LinkedIn](https://linkedin.com/in/kunal-manjare)
 
-#### Technical Skills: SQL (SQL Server, Oracle), Python, R, Power BI, Tableau, Excel, Alteryx, AWS, Git, Jira, JavaScript, C++, MATLAB
+#### Technical Skills: SQL (SQL Server, Oracle), Python, R, JavaScript, HTML/CSS, Power BI, Tableau, Chart.js, SheetJS, Excel, Alteryx, Netlify, AWS, Git, Jira, C++, MATLAB
 
 #### Methods: Data validation and reconciliation, ETL automation, KPI and metric definition, dashboard development, program evaluation, exploratory data analysis, Agile/Scrum
 
@@ -16,9 +16,10 @@
 
 ### Project Reality
 __Data Analyst and Grant Evaluator__ | Murray, Utah, USA | Oct 2025 - Present
-- Create monthly Productivity Reports by extracting and aggregating data from multiple clinical systems (UWITS, Netsmart, AdvancedMD) using SQL and Excel; perform exploratory data analysis in Python to identify trends and build Power BI dashboards that communicate key insights to leadership and cross-functional teams.
-- Serve as Grant Evaluator for federal CCBHC and SOR grants: manage SAMHSA SPARS tracking, report National Outcome Measures (NOMs) quarterly, and analyze patient outcomes in SQL and Python to develop evaluation frameworks that assess treatment effectiveness.
-- Prepare annual reports, continuation applications, and grant documentation for funders and leadership.
+- Designed, built, and deployed 5 internal web dashboards now in use by leadership and clinical staff (JavaScript, HTML/CSS, Chart.js, SheetJS, Google Sign-In, Netlify), replacing manual Excel reporting for provider productivity, billing charges, medication dispensing, patient intake, and peer outreach.
+- Built the monthly provider productivity dashboard from UWITS and AdvancedMD extracts (SQL, Excel, JavaScript), comparing procedure-code minutes with actual encounter time across 7,218 encounters and 17 providers; kept each EHR's measures separate through the system transition.
+- Built privacy-conscious tools for sensitive data: a patient check-in dashboard (399+ intake visits since its February 2026 launch) and a 90-day peer outreach tracker restricted to organization Google accounts, plus a dispensing dashboard that processes Netsmart exports entirely in the browser and an AdvancedMD charge dashboard.
+- Serve as Grant Evaluator for federal CCBHC and SOR grants: manage SAMHSA SPARS tracking, report National Outcome Measures (NOMs) quarterly, and analyze patient outcomes in SQL and Python to evaluate treatment effectiveness.
 
 ### KGS Technology Group
 __Data Analyst__ | Remote, USA | Jul 2025 - Oct 2025
